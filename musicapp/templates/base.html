@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}🎵 MusicSite - Luxury Premium{% endblock %}</title>
+
+    <!-- Bootstrap & Font -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg-dark: #0a0015;
+        --card-bg: #1a002b;
+        --text-color: #f0f0f0;
+        --gold: #ffd700;
+        --purple: #7b2ff7;
+        --pink: #f107a3;
+        --accent: linear-gradient(90deg, #f107a3, #7b2ff7);
+        --nav-bg: rgba(25, 0, 40, 0.85);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--bg-dark), #140030);
+        color: var(--text-color);
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+        animation: fadeIn 0.7s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Navbar */
+      .navbar {
+        background: var(--nav-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+        box-shadow: 0 0 15px rgba(255, 51, 204, 0.3);
+        padding: 1rem 2rem;
+      }
+
+      .navbar-brand {
+        color: var(--gold) !important;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        transition: 0.3s;
+      }
+
+      .navbar-brand:hover {
+        color: var(--pink) !important;
+        text-shadow: 0 0 15px rgba(241, 7, 163, 0.8);
+      }
+
+      .nav-link {
+        color: var(--text-color) !important;
+        position: relative;
+        padding: 0.5rem 1rem;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        color: var(--gold) !important;
+        text-shadow: 0 0 8px var(--pink);
+      }
+
+      /* 🔹 Nút Premium */
+      .premium-btn {
+        background: linear-gradient(90deg, #ff33cc, #ffd700);
+        color: #fff !important;
+        border: none;
+        border-radius: 25px;
+        padding: 6px 18px;
+        font-weight: 600;
+        margin-left: 10px;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        box-shadow: 0 0 15px rgba(255, 51, 204, 0.3);
+      }
+
+      .premium-btn:hover {
+        transform: scale(1.07);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px 0;
+        background: #100020;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #aaa;
+        margin-top: 50px;
+      }
+
+      footer span {
+        color: var(--gold);
+      }
+
+      /* 🔹 Chat AI */
+      #chat-box {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 320px;
+        background: rgba(20, 0, 40, 0.95);
+        border: 1px solid #ff33cc;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(255, 51, 204, 0.5);
+        font-family: Poppins, sans-serif;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 9999;
+      }
+
+      #chat-header {
+        background: linear-gradient(90deg, #7b2ff7, #f107a3);
+        padding: 10px;
+        font-weight: 600;
+        color: white;
+        text-align: center;
+      }
+
+      #chat-messages {
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+        color: white;
+        font-size: 0.9rem;
+      }
+
+      #chat-form {
+        display: flex;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      #chat-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 8px;
+      }
+
+      #chat-form button {
+        background: #ff33cc;
+        border: none;
+        color: white;
+        padding: 8px 15px;
+      }
+
+      #chat-form button:hover {
+        background: #ffd700;
+        color: black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'home' %}">
+          <i class="fas fa-music me-2"></i>MusicSite
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-center">
+            {% if user.is_authenticated %}
+              <li class="nav-item">
+                <span class="nav-link">Xin chào, <b>{{ user.username }}</b></span>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'logout' %}">Đăng xuất</a>
+              </li>
+              {% if not sub or not sub.is_active %}
+                <li class="nav-item">
+                  <a href="{% url 'upgrade_page' %}" class="premium-btn">💎 Nâng cấp Premium</a>
+                </li>
+              {% endif %}
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}">Đăng nhập</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'register' %}">Đăng ký</a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <div class="container mt-4 mb-5">
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 <span>MusicSite Premium</span> | Designed by <b>Đoàn Văn Thành</b> 💫</p>
+    </footer>
+
+    <!-- 🔹 Chat AI Box -->
+    <div id="chat-box">
+      <div id="chat-header">🎧 Chat với Music AI</div>
+      <div id="chat-messages">
+        <div><b>AI:</b> Xin chào! Hôm nay bạn cảm thấy thế nào? 💬</div>
+      </div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="Nhập tâm trạng của bạn..." />
+        <button>Gửi</button>
+      </form>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const chatForm = document.getElementById("chat-form");
+      const chatInput = document.getElementById("chat-input");
+      const chatMessages = document.getElementById("chat-messages");
+
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const mood = chatInput.value.trim();
+        if (!mood) return;
+
+        chatMessages.innerHTML += `<div><b>Bạn:</b> ${mood}</div>`;
+        chatInput.value = "";
+
+        const res = await fetch(`/chat-ai/?mood=${encodeURIComponent(mood)}`);
+        const data = await res.json();
+
+        chatMessages.innerHTML += `<div><b>AI:</b> ${data.reply}</div>`;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+    </script>
+  </body>
+</html>

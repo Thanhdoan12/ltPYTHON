@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}🎵 Trang chủ - MusicSite Premium{% endblock %}
+{% block content %}
+
+<div class="container text-center mt-4">
+  <h2 class="fw-bold text-warning mb-3">🎧 Khám phá âm nhạc của bạn</h2>
+  <p class="text-light mb-4">Tận hưởng giai điệu sang trọng trong thế giới Luxury của MusicSite 💎</p>
+
+  <!-- 🔹 Nút nâng cấp Premium -->
+  <div class="text-center mb-4">
+    <a href="{% url 'upgrade_page' %}"
+       class="btn-upgrade">
+       💎 Nâng cấp Premium
+    </a>
+  </div>
+
+  <!-- Thanh tìm kiếm -->
+  <form method="get" action="{% url 'home' %}" class="d-flex justify-content-center mb-4">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      class="form-control bg-dark text-light border-secondary"
+      style="max-width: 380px; border-radius: 25px; background: #1c0035; color: white; border: none; box-shadow: inset 0 0 10px rgba(255,255,255,0.05);"
+      placeholder="🔍 Tìm bài hát hoặc nghệ sĩ..."
+    />
+    <button type="submit" class="btn-gradient ms-2">Tìm</button>
+  </form>
+
+  <!-- Danh mục thể loại -->
+  <ul class="nav nav-pills justify-content-center mb-4">
+    {% for genre in genres %}
+    <li class="nav-item">
+      <a class="nav-link {% if query|lower == genre|lower %}active{% endif %} genre-btn"
+         href="?q={{ genre|urlencode }}">{{ genre }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Grid bài hát -->
+  {% if songs %}
+  <div class="song-grid">
+    {% for song in songs %}
+      <div class="song-card" data-aos="zoom-in">
+        <a href="{% url 'play_track' song.id %}" class="text-decoration-none text-light">
+          <img
+            src="{{ song.image|default:'/static/img/default-song.jpg' }}"
+            alt="{{ song.title }}"
+          />
+        </a>
+        <div class="info">
+          <h4>{{ song.title|truncatechars:25 }}</h4>
+          <p class="text-muted">{{ song.artist|default:"Không rõ nghệ sĩ" }}</p>
+
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            {% if song.id %}
+              <a href="{% url 'play_track' song.id %}" class="btn-gradient btn-sm">
+                <i class="fas fa-play"></i> Nghe ngay
+              </a>
+            {% else %}
+              <button class="btn btn-outline-light btn-sm disabled">
+                Không phát được
+              </button>
+            {% endif %}
+            <button class="btn btn-outline-light btn-sm">
+              <i class="fas fa-heart"></i> Yêu thích
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="text-muted text-center mt-5">Không tìm thấy bài hát nào phù hợp 🎶</p>
+  {% endif %}
+</div>
+
+<!-- CSS luxury -->
+<style>
+  /* Luxury gradient button */
+  .btn-upgrade {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff33cc, #ffd700);
+    color: white;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(255, 51, 204, 0.4);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+  }
+
+  .btn-upgrade:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 8px rgba(255, 51, 204, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); }
+    100% { box-shadow: 0 0 8px rgba(255, 51, 204, 0.4); }
+  }
+
+  /* Lưới bài hát */
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px 8%;
+  }
+
+  .song-card {
+    background: var(--card-bg, #15002a);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 51, 204, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .song-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 25px rgba(255, 51, 204, 0.4);
+  }
+
+  .song-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .song-card .info {
+    padding: 15px;
+    text-align: center;
+  }
+
+  .song-card h4 {
+    color: var(--gold, #ffd700);
+    font-weight: 600;
+    margin: 5px 0;
+    transition: color 0.3s ease;
+  }
+
+  .song-card:hover h4 {
+    color: var(--pink, #f107a3);
+    text-shadow: 0 0 8px var(--purple, #7b2ff7);
+  }
+
+  .song-card p {
+    color: #bbb;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .btn-gradient.btn-sm {
+    padding: 6px 15px;
+    font-size: 0.9rem;
+  }
+
+  .btn-outline-light.btn-sm {
+    border-radius: 25px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-light.btn-sm:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
